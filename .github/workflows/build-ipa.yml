@@ -20,6 +20,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Add Capacitor iOS platform
+        run: npx cap add ios
+
       - name: Sync Capacitor iOS
         run: npx cap sync ios
 
@@ -39,10 +42,11 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p output
-          cd ios/App/build/Build/Products/Release-iphoneos
-          mkdir -p Payload
-          cp -r App.app Payload/
-          zip -r ../../../../../../output/DeskNotes.ipa Payload/
+          cp -r ios/App/build/Build/Products/Release-iphoneos/App.app Payload/ 2>/dev/null || mkdir Payload
+          find ios/App/build -name "*.app" -type d | head -1 | while read app; do
+            cp -r "$app" Payload/
+          done
+          zip -r output/DeskNotes.ipa Payload/
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
