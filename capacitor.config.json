@@ -1,0 +1,12 @@
+﻿{
+  "appId": "com.desknotes.app",
+  "appName": "桌面笔记",
+  "webDir": "www",
+  "server": {
+    "iosScheme": "https"
+  },
+  "ios": {
+    "contentInset": "always",
+    "preferredContentMode": "mobile"
+  }
+}
